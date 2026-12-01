@@ -26,7 +26,7 @@ html[data-mode=light]{--bg:#F2F2F7;--card:#FFFFFF;--tx:#1C1C1E;--mu:#8A8A8E;--ln
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
 body{color:var(--tx);font:15px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em;touch-action:manipulation;transition:background-color .35s ease,color .35s ease}
-.app{height:var(--vh,100vh);max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 14px)}
+.app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 14px)}
 header{display:flex;justify-content:space-between;align-items:flex-end;padding:0 2px 2px}
 .date{font-size:13px;color:var(--mu)}
 h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
@@ -34,8 +34,8 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.
 .mode svg{width:19px;height:19px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .mode.turn svg{transform:rotate(90deg) scale(.6);opacity:0}
 .boxes{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bx{background:var(--card);border-radius:16px;padding:12px 14px 2px;display:flex;flex-direction:column;min-height:0;transition:background-color .35s ease}
-.bx.daily{flex:5 1 0}.bx.orders{flex:3.3 1 0}.bx.notes{flex:2.7 1 0;padding-bottom:8px}
+.bx{background:var(--card);border-radius:26px;padding:14px 17px 3px;display:flex;flex-direction:column;min-height:0;transition:background-color .35s ease}
+.bx{flex:1 1 0}.bx.notes .sc{padding-bottom:8px}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex:none}
 .hd h2{margin:0;font-size:17px;font-weight:600}
 .cn{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
@@ -365,12 +365,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('focus', rollover);
 window.addEventListener('pagehide', saveNow);
 
-/* ---------- tinggi layar tetap (tidak ikut menyusut saat keyboard muncul) ---------- */
-const $app = document.getElementById('app');
-function setVH() { $app.style.setProperty('--vh', window.innerHeight + 'px'); }
-setVH();
-window.addEventListener('orientationchange', () => setTimeout(setVH, 300));
-window.addEventListener('resize', () => { const a = document.activeElement; if (!a || !(a.isContentEditable || a.tagName === 'INPUT')) setVH(); });
+/* ---------- kembalikan posisi layar setelah keyboard tertutup ---------- */
 document.addEventListener('focusout', () => setTimeout(() => { window.scrollTo(0, 0); }, 50));
 
 /* ---------- mulai ---------- */
