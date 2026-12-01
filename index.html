@@ -369,11 +369,9 @@ document.addEventListener('focusout', () => setTimeout(() => { window.scrollTo(0
 /* ---------- penuhi layar di mode aplikasi iPhone ---------- */
 const $app = document.getElementById('app');
 function fitScreen() {
-  if (!window.navigator.standalone) return;
-  const portrait = window.innerHeight >= window.innerWidth;
-  const full = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
-  $app.style.bottom = 'auto';
-  $app.style.height = Math.max(full, window.innerHeight) + 'px';
+  // Di mode aplikasi, iOS sudah menyisakan ruang garis home di bawah layar,
+  // jadi kotak cukup diberi jarak tipis agar sudut bulatnya tetap terlihat.
+  if (window.navigator.standalone) $app.style.paddingBottom = '10px';
 }
 fitScreen();
 window.addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
