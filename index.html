@@ -34,16 +34,15 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.
 .mode svg{width:19px;height:19px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .mode.turn svg{transform:rotate(90deg) scale(.6);opacity:0}
 .boxes{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bx{background:var(--card);border-radius:26px;padding:14px 17px 3px;display:flex;flex-direction:column;min-height:0;transition:background-color .35s ease,transform .35s cubic-bezier(.2,.9,.3,1.2)}
-.bx:active{transform:scale(.985)}
+.bx{background:var(--card);border-radius:26px;padding:14px 17px 3px;display:flex;flex-direction:column;min-height:0;transition:background-color .35s ease}
 .bx{flex:1 1 0}.bx.notes{padding-bottom:12px}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex:none}
 .hd h2{margin:0;font-size:17px;font-weight:600}
 .cn{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
-.sc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-right:-10px;padding-right:10px;scrollbar-width:none}
+.sc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;margin-right:-10px;padding-right:10px;scrollbar-width:none}
 .sc::-webkit-scrollbar{display:none}
 .list{position:relative}
-.it{display:flex;align-items:center;gap:10px;min-height:32px;will-change:transform}
+.it{display:flex;align-items:center;gap:10px;min-height:32px}
 .it.leaving{transition:opacity .2s ease,transform .2s ease;opacity:0;transform:translateX(-12px)}
 .it.entering{animation:in .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -53,14 +52,16 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.
 .it.on .ck{background:var(--ac);border-color:var(--ac)}
 .it.on .ck svg{opacity:1;transform:none}
 .ck:active{transform:scale(.8)}
-.tx{flex:1;outline:none;padding:5px 0;line-height:1.3;word-break:break-word;transition:color .25s;caret-color:var(--ac);-webkit-user-select:text;user-select:text}
+.tx{flex:1;outline:none;padding:5px 0;line-height:1.3;word-break:break-word;transition:color .25s;caret-color:var(--ac);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tx[contenteditable=true]{-webkit-user-select:text;user-select:text}
 .it.on .tx{color:var(--mu);text-decoration:line-through}
 .ad{flex:none;display:flex;align-items:center;gap:10px;border-top:.5px solid var(--ln);margin-top:2px;min-height:40px}
 .ad svg{flex:none;width:19px;height:19px;stroke:var(--ac);transition:transform .35s cubic-bezier(.3,1.8,.4,1)}
 .ad:focus-within svg{transform:rotate(90deg)}
 .ad input{flex:1;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;height:38px;padding:0;caret-color:var(--ac);-webkit-appearance:none;appearance:none}
 .ad input::placeholder{color:var(--mu);opacity:.8}
-.nt{outline:none;min-height:100%;padding:2px 0;line-height:1.4;word-break:break-word;caret-color:var(--ac);-webkit-user-select:text;user-select:text}
+.nt{outline:none;min-height:100%;padding:2px 0;line-height:1.4;word-break:break-word;caret-color:var(--ac);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nt[contenteditable=true]{-webkit-user-select:text;user-select:text}
 .nt ul,.nt ol{margin:0;padding-left:18px}.nt li{padding:2px 0}.nt li::marker{color:var(--ac)}
 .nt p,.nt div{margin:0}
 .empty{color:var(--mu);font-size:14px;padding:6px 0}
@@ -101,7 +102,7 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.
 
     <section class="bx notes" aria-labelledby="h-notes">
       <div class="hd"><h2 id="h-notes">Notes</h2></div>
-      <div class="sc"><div class="nt" id="notes" contenteditable="true" aria-label="Catatan" aria-multiline="true"></div></div>
+      <div class="sc"><div class="nt" id="notes" contenteditable="false" role="textbox" tabindex="0" aria-label="Catatan" aria-multiline="true"></div></div>
     </section>
   </main>
 
@@ -183,6 +184,27 @@ function flipMode() {
 $mode.addEventListener('click', flipMode);
 $mode.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipMode(); } });
 
+/* ---------- ketuk untuk mengedit: geser = scroll, ketuk = ketik ---------- */
+function caretAt(x, y) {
+  let r = null;
+  if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
+  else if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
+  return r;
+}
+function tapToEdit(el) {
+  el.addEventListener('click', e => {
+    if (el.isContentEditable) return;
+    el.contentEditable = 'true';
+    el.focus({ preventScroll: true });
+    const r = caretAt(e.clientX, e.clientY);
+    const sel = window.getSelection();
+    if (r && el.contains(r.startContainer)) { sel.removeAllRanges(); sel.addRange(r); }
+    else { const end = document.createRange(); end.selectNodeContents(el); end.collapse(false); sel.removeAllRanges(); sel.addRange(end); }
+  });
+  el.addEventListener('keydown', e => { if (!el.isContentEditable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); } });
+  el.addEventListener('blur', () => { el.contentEditable = 'false'; });
+}
+
 /* ---------- daftar ceklis ---------- */
 const LISTS = {
   daily:  { el: document.getElementById('list-daily'),  cn: document.getElementById('cn-daily'),  input: document.getElementById('add-daily'),  empty: 'Belum ada tugas' },
@@ -202,7 +224,10 @@ function rowFor(key, it) {
   ck.innerHTML = CHECK;
   const tx = document.createElement('div');
   tx.className = 'tx';
-  tx.contentEditable = 'true';
+  tx.contentEditable = 'false';
+  tx.setAttribute('role', 'textbox');
+  tx.tabIndex = 0;
+  tapToEdit(tx);
   tx.setAttribute('enterkeyhint', 'done');
   tx.spellcheck = false;
   tx.textContent = it.t;
@@ -330,6 +355,7 @@ function ensureList() {
 }
 $notes.innerHTML = clean(S.notes);
 if (!$notes.innerHTML.trim()) $notes.innerHTML = '<ul><li><br></li></ul>';
+tapToEdit($notes);
 $notes.addEventListener('input', () => { S.notes = clean($notes.innerHTML); save(400); });
 $notes.addEventListener('focus', ensureList);
 $notes.addEventListener('blur', () => { S.notes = clean($notes.innerHTML); save(); });
