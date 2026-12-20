@@ -80,35 +80,46 @@ h1[contenteditable=true]{background:rgba(255,255,255,.14);-webkit-user-select:te
 .toast svg{width:16px;height:16px;stroke:var(--ac)}
 /* Daily Notes: kalender + daftar ringkas */
 .pg.daily .dt,.pg.daily .seg{display:none}
-.cal{flex:none;margin-top:12px;border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:8px 8px 2px;background:rgba(255,255,255,.04)}
-.mh{display:flex;align-items:center;justify-content:space-between;padding:0 2px 4px 8px}
+.cal{flex:none;margin-top:12px;border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:8px 10px 8px;background:rgba(255,255,255,.04)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:0 0 2px 8px}
 .mt{font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
 .nvs{display:flex}
-.nv{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ac);cursor:pointer;outline:none;transition:background-color .2s,transform .35s cubic-bezier(.3,1.6,.4,1)}
+.nv{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ac);cursor:pointer;outline:none;transition:background-color .2s,transform .35s cubic-bezier(.3,1.6,.4,1)}
 .nv svg{width:18px;height:18px}
 .nv:active{background:rgba(255,255,255,.12);transform:scale(.85)}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:10.5px;font-weight:600;color:rgba(255,255,255,.42);text-align:center;padding-bottom:2px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:10px;font-weight:600;color:rgba(255,255,255,.4);text-align:center;padding:2px 0 1px}
 .gw{overflow:hidden;transition:height .5s cubic-bezier(.32,.72,0,1)}
 .cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s}
-.cd{position:relative;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none}
-.cn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;transition:background-color .25s,color .25s,transform .4s cubic-bezier(.3,1.7,.4,1)}
+.cd{position:relative;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none}
+.cn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;transition:background-color .25s,color .25s,transform .4s cubic-bezier(.3,1.7,.4,1)}
 .cd:active .cn{transform:scale(.82)}
 .cd.out .cn{color:rgba(255,255,255,.22)}
 .cd.today .cn{color:var(--ac);font-weight:700}
 .cd.sel .cn{background:#fff;color:#1F3A5F;font-weight:600}
 html[data-mode=dark] .cd.sel .cn{color:#0E1A2B}
 .cd.sel.today .cn{background:var(--ac);color:#fff}
-.cdot{position:absolute;bottom:1px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ac);opacity:0;transform:scale(0);transition:opacity .2s,transform .35s cubic-bezier(.3,1.7,.4,1)}
+.cdot{position:absolute;bottom:0;left:50%;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:var(--ac);opacity:0;transform:scale(0);transition:opacity .2s,transform .35s cubic-bezier(.3,1.7,.4,1)}
 .cd.has .cdot{opacity:1;transform:scale(1)}
 .cd.has.alldone .cdot{background:rgba(255,255,255,.4)}
-.grab{display:flex;justify-content:center;padding:6px 0;cursor:pointer;outline:none}
-.grab span{width:32px;height:4px;border-radius:2px;background:rgba(255,255,255,.28);transition:width .3s,background-color .3s}
-.grab:active span{width:42px;background:rgba(255,255,255,.5)}
 .lh{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#fff;padding:12px 6px 7px}
 .lh b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lh span{font-size:12px;color:rgba(255,255,255,.65);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pg.daily .card{border-radius:20px;padding:6px 14px}
-.pg.daily .it{min-height:31px;border-bottom:0;gap:11px}
+.pg.daily .card{border-radius:22px;padding:6px 14px}
+.pg.daily .it{display:grid;grid-template-columns:18px minmax(0,1fr) 96px;align-items:center;column-gap:11px;min-height:31px;border-bottom:0}
+.tm{display:grid;grid-template-columns:42px 12px 42px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;outline:none;min-height:28px;cursor:pointer;border-radius:8px;caret-color:var(--ac)}
+.tm .a{font-weight:600;color:var(--ac)}.tm .s{color:var(--ci);text-align:center}.tm .b{color:var(--mu)}
+.tm[contenteditable=true]{display:flex;background:var(--fo);padding:0 6px;color:var(--tx);-webkit-user-select:text;user-select:text}
+.tx.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx.one[contenteditable=true]{white-space:normal}
+.dadd{flex-direction:column;align-items:stretch;height:auto!important;border-radius:22px!important;padding:0 6px 0 16px!important;gap:0!important}
+.dadd .ar{display:flex;align-items:center;gap:9px;height:42px}
+.chip{flex:none;font-size:11.5px;font-weight:600;color:var(--ac);background:rgba(255,122,89,.12);border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;max-width:0;padding:3px 0;overflow:hidden;opacity:0;transform:scale(.6);transition:transform .35s cubic-bezier(.3,1.7,.4,1),opacity .2s,max-width .3s,padding .3s}
+.chip.on{max-width:130px;padding:3px 9px;opacity:1;transform:none}
+.clk{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mu);cursor:pointer;outline:none;transition:background-color .2s,color .2s,transform .35s cubic-bezier(.3,1.6,.4,1)}
+.add .clk svg{width:19px;height:19px;stroke:currentColor;transform:none}.clk:active{transform:scale(.85)}.clk.on{background:rgba(255,122,89,.12);color:var(--ac)}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;max-height:0;opacity:0;overflow:hidden;padding:0 10px 0 0;font-size:12.5px;color:var(--mu);transition:max-height .4s cubic-bezier(.32,.72,0,1),opacity .25s,padding .3s}
+.pk.on{max-height:70px;opacity:1;padding:2px 10px 12px 0}
+.pk input{width:100%;height:36px;border-radius:12px;border:1px solid var(--ln);background:var(--fo);color:var(--tx);font:inherit;font-size:15px;padding:0 8px;-webkit-appearance:none;appearance:none}
 .pg.daily .ck{width:18px;height:18px;border-width:1.6px}
 .pg.daily .ck svg{width:10px;height:10px}
 .pg.daily .tx{padding:4px 0;font-size:14.5px}
@@ -145,12 +156,13 @@ const ICON = {
   sun: SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
   moon: SVG('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
   plus: SVG('<path d="M12 5v14M5 12h14"/>'),
+  clock: SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   left: SVG('<path d="M15 5l-7 7 7 7"/>'),
   right: SVG('<path d="M9 5l7 7-7 7"/>'),
   check: '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
 const PAGES = [
-  { k: 'daily',   title: 'Daily Notes',    hd: '#1F3A5F', nb: '#0E1A2B', ac: '#FF7A59', ph: 'Tambah tugas',                 empty: 'Belum ada tugas. Ketik di bawah untuk menambah.', a: 'belum', b: 'selesai' },
+  { k: 'daily',   title: 'Daily Notes',    hd: '#1F3A5F', nb: '#0E1A2B', ac: '#FF7A59', ph: 'Tugas, mis. Gym 07.00 - 08.00',                 empty: 'Belum ada tugas. Ketik di bawah untuk menambah.', a: 'belum', b: 'selesai' },
   { k: 'orders',  title: 'Daftar Pesanan', hd: '#0F6E5C', nb: '#0A2722', ac: '#1FA58A', ph: 'Tambah pesanan',               empty: 'Belum ada pesanan.',                               a: 'diproses', b: 'terkirim' },
   { k: 'belanja', title: 'Data Belanja',   hd: '#C2410C', nb: '#2B140B', ac: '#FF7A59', ph: 'Barang dan harga, mis. Plastik 37rb', empty: 'Belum ada belanja bulan ini.' }
 ];
@@ -178,7 +190,7 @@ function load() {
     belanja: Array.isArray(s.belanja) ? s.belanja : [],
     notes: typeof s.notes === 'string' ? s.notes : '',
     titles: s.titles && typeof s.titles === 'object' ? s.titles : {},
-    calWeek: !!s.calWeek
+    calWeek: false
   };
 }
 const S = load();
@@ -211,6 +223,21 @@ function parsePrice(str) {
   const name = s.slice(0, m.index).replace(/[\s\-·:=@]+$/, '').trim();
   return name ? { name, p } : { name: s, p: 0 };
 }
+// jam di akhir tugas: "Ambil report 08.00", "Gym 07.00 - 08.00", "jam 8.30", "7.00 sampai 8.00"
+function hm(h, m) { h = +h; m = +(m || 0); if (h > 23 || m > 59) return null; return pad(h) + '.' + pad(m); }
+const TIME_RX = /(?:^|\s)(?:jam\s*|pukul\s*)?(\d{1,2})(?:[.:](\d{2}))?\s*(?:(?:-|–|s\.?d\.?|sampai)\s*(\d{1,2})(?:[.:](\d{2}))?)?\s*$/i;
+function parseTime(str) {
+  const s = String(str).trim(), m = s.match(TIME_RX);
+  if (!m || (!m[2] && !m[3])) return { t: s };
+  const a = hm(m[1], m[2]), b = m[3] ? hm(m[3], m[4]) : null;
+  if (!a || (m[3] && !b)) return { t: s };
+  const t = s.slice(0, m.index).replace(/[\s\-·@,]+$/, '').replace(/\s+(jam|pukul)$/i, '').trim();
+  return t ? { t, s: a, e: b || undefined } : { t: s };
+}
+// isi kolom jam saja: "08.00" atau "07.00 - 08.00"
+function parseTimeOnly(str) { const r = parseTime('x ' + String(str).trim()); return r.s ? { s: r.s, e: r.e } : null; }
+const byTime = (a, b) => { const x = a.s || '99', y = b.s || '99'; return x < y ? -1 : x > y ? 1 : 0; };
+
 // isi kolom harga: "37.000", "37rb", "1,5jt"
 function parseAmount(str) {
   const m = String(str).trim().match(/^(?:rp\.?\s*)?(\d[\d.,]*)\s*(rb|ribu|k|jt|juta)?$/i);
@@ -249,13 +276,16 @@ PAGES.forEach((P, i) => {
     (P.k === 'daily' ?
       '<div class="cal"><div class="mh"><span class="mt"></span><span class="nvs"><span class="nv" data-n="-1" role="button" tabindex="0" aria-label="Sebelumnya">' + ICON.left + '</span><span class="nv" data-n="1" role="button" tabindex="0" aria-label="Berikutnya">' + ICON.right + '</span></span></div>' +
       '<div class="wk"><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span></div>' +
-      '<div class="gw"><div class="cgrid"></div></div><div class="grab" role="button" tabindex="0" aria-label="Lipat atau buka kalender"><span></span></div></div>' +
+      '<div class="gw"><div class="cgrid"></div></div></div>' +
       '<div class="lh"><b></b><span></span></div>' : '') +
     '<div class="card glass"><div class="sc"><div class="list"></div></div></div>' +
-    '<label class="add glass">' + ICON.plus + '<input autocomplete="off" enterkeyhint="done"></label>';
+    (P.k === 'daily'
+      ? '<div class="add glass dadd"><label class="ar">' + ICON.plus + '<input autocomplete="off" enterkeyhint="done"><span class="chip"></span><span class="clk" role="button" tabindex="0" aria-label="Atur jam">' + ICON.clock + '</span></label>' +
+        '<div class="pk"><span>Mulai</span><input type="time" class="ts" aria-label="Jam mulai"><span>Selesai</span><input type="time" class="te" aria-label="Jam selesai (opsional)"></div></div>'
+      : '<label class="add glass">' + ICON.plus + '<input autocomplete="off" enterkeyhint="done"></label>');
   const h1 = pg.querySelector('h1');
   h1.textContent = S.titles[P.k] || P.title;
-  const inp = pg.querySelector('input'); inp.placeholder = P.ph; inp.setAttribute('aria-label', P.ph);
+  const inp = pg.querySelector('.add input'); inp.placeholder = P.ph; inp.setAttribute('aria-label', P.ph);
   $pages.appendChild(pg);
   const pills = pg.querySelectorAll('.pill');
   V[P.k] = { P, i, pg, h1, dt: pg.querySelector('.dt'), p1: pills[0], p2: pills[1], list: pg.querySelector('.list'), input: inp };
@@ -301,7 +331,27 @@ PAGES.forEach(P => {
   });
 });
 
-const visible = k => k === 'belanja' ? S.belanja.filter(x => x.m === month()) : k === 'daily' ? S.daily.filter(x => x.d === dsel) : S[k];
+/* ---------- jam di baris input Daily ---------- */
+const DA = { chip: V.daily.pg.querySelector('.chip'), clk: V.daily.pg.querySelector('.clk'), pk: V.daily.pg.querySelector('.pk'),
+             ts: V.daily.pg.querySelector('.ts'), te: V.daily.pg.querySelector('.te') };
+function pickedTime() { if (!DA.ts.value) return null; return { s: DA.ts.value.replace(':', '.'), e: DA.te.value ? DA.te.value.replace(':', '.') : undefined }; }
+function previewTime() {
+  const pk = pickedTime(), r = parseTime(V.daily.input.value), s = pk ? pk.s : r.s, e = pk ? pk.e : r.e;
+  if (s) { DA.chip.textContent = s + (e ? ' – ' + e : ''); DA.chip.classList.add('on'); } else DA.chip.classList.remove('on');
+}
+function resetPicker() { DA.ts.value = ''; DA.te.value = ''; DA.pk.classList.remove('on'); DA.clk.classList.remove('on'); DA.chip.classList.remove('on'); }
+function togglePicker() {
+  const on = !DA.pk.classList.contains('on');
+  DA.pk.classList.toggle('on', on); DA.clk.classList.toggle('on', on);
+  if (!on) { DA.ts.value = ''; DA.te.value = ''; previewTime(); }
+}
+V.daily.input.addEventListener('input', previewTime);
+DA.ts.addEventListener('input', previewTime); DA.te.addEventListener('input', previewTime);
+DA.clk.addEventListener('click', e => { e.preventDefault(); togglePicker(); });
+DA.clk.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePicker(); } });
+[DA.ts, DA.te].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (V.daily.input.value.trim()) addItem('daily'); } }));
+
+const visible = k => k === 'belanja' ? S.belanja.filter(x => x.m === month()) : k === 'daily' ? S.daily.filter(x => x.d === dsel).sort(byTime) : S[k];
 
 function rowFor(k, it) {
   const row = document.createElement('div');
@@ -316,6 +366,7 @@ function rowFor(k, it) {
   tx.setAttribute('enterkeyhint', 'done'); tx.spellcheck = false; tx.textContent = it.t;
   row.append(ck, tx);
   tapToEdit(tx);
+  if (k === 'daily') { tx.classList.add('one'); row.append(timeCell(it)); }
 
   const toggle = () => toggleItem(k, it.id);
   ck.addEventListener('click', toggle);
@@ -323,10 +374,15 @@ function rowFor(k, it) {
   tx.addEventListener('keydown', e => { if (e.key === 'Enter' && tx.isContentEditable) { e.preventDefault(); tx.blur(); } });
   tx.addEventListener('input', () => { const f = find(k, it.id); if (f) { f.t = tx.textContent; save(400); } });
   tx.addEventListener('blur', () => {
-    const val = tx.textContent.replace(/\s+/g, ' ').trim();
+    let val = tx.textContent.replace(/\s+/g, ' ').trim();
     if (!val) { removeItem(k, it.id); return; }
+    const f = find(k, it.id);
+    if (k === 'daily' && f) {
+      const r = parseTime(val);
+      if (r.s) { val = r.t; f.s = r.s; f.e = r.e; f.t = val; save(); return reorderDaily(); }
+    }
     if (tx.textContent !== val) tx.textContent = val;
-    const f = find(k, it.id); if (f) { f.t = val; save(); }
+    if (f) { f.t = val; save(); }
   });
 
   if (k === 'belanja') {
@@ -346,6 +402,43 @@ function rowFor(k, it) {
   return row;
 }
 const find = (k, id) => S[k].find(x => x.id === id);
+
+/* kolom jam di kanan: ketuk untuk mengubah, kosongkan untuk menghapus jam */
+function fillTime(el, it) {
+  el.textContent = '';
+  if (!it.s) return;
+  const a = document.createElement('span'); a.className = 'a'; a.textContent = it.s; el.append(a);
+  if (it.e) {
+    const sp = document.createElement('span'); sp.className = 's'; sp.textContent = '–';
+    const b = document.createElement('span'); b.className = 'b'; b.textContent = it.e;
+    el.append(sp, b);
+  }
+}
+function timeCell(it) {
+  const el = document.createElement('span');
+  el.className = 'tm'; el.contentEditable = 'false'; el.setAttribute('role', 'textbox'); el.tabIndex = 0;
+  el.setAttribute('aria-label', 'Jam'); el.setAttribute('inputmode', 'decimal'); el.setAttribute('enterkeyhint', 'done');
+  fillTime(el, it);
+  el.addEventListener('click', () => {
+    if (el.isContentEditable) return;
+    el.textContent = it.s ? it.s + (it.e ? ' - ' + it.e : '') : '';
+    el.contentEditable = 'true'; el.focus({ preventScroll: true });
+    const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (el.isContentEditable) el.blur(); else el.click(); } });
+  el.addEventListener('blur', () => {
+    if (!el.isContentEditable) return;
+    el.contentEditable = 'false';
+    const f = find('daily', it.id); if (!f) return;
+    const txt = el.textContent.trim(), r = txt ? parseTimeOnly(txt) : null;
+    if (!txt) { delete f.s; delete f.e; }
+    else if (r) { f.s = r.s; f.e = r.e; }
+    fillTime(el, f); save(); reorderDaily();
+  });
+  return el;
+}
+function reorderDaily() { flip('daily', () => {}); }
 
 function renderList(k) {
   const v = V[k];
@@ -421,7 +514,12 @@ function addItem(k) {
   let it;
   if (k === 'belanja') { const r = parsePrice(raw); it = { id: uid(), t: r.name, done: false, p: r.p, m: month() }; }
   else it = { id: uid(), t: raw, done: false };
-  if (k === 'daily') { it.d = dsel; S.daily.push(it); } else placeIn(S[k], it);
+  if (k === 'daily') {
+    const r = parseTime(raw), pk = pickedTime();
+    it.t = pk ? raw : r.t; it.s = pk ? pk.s : r.s; it.e = pk ? pk.e : r.e;
+    if (!it.s) { delete it.s; delete it.e; } else if (!it.e) delete it.e;
+    it.d = dsel; S.daily.push(it); resetPicker();
+  } else placeIn(S[k], it);
   save();
   const emptyEl = v.list.querySelector('.empty'); if (emptyEl) emptyEl.remove();
   const row = rowFor(k, it); row.classList.add('entering');
@@ -437,7 +535,7 @@ const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new D
 const monthStart = s => { const d = parseYmd(s); return new Date(d.getFullYear(), d.getMonth(), 1); };
 let calView = monthStart(dsel);
 const C = { grid: V.daily.pg.querySelector('.cgrid'), gw: V.daily.pg.querySelector('.gw'), mt: V.daily.pg.querySelector('.mt'),
-            lhB: V.daily.pg.querySelector('.lh b'), lhS: V.daily.pg.querySelector('.lh span'), grab: V.daily.pg.querySelector('.grab') };
+            lhB: V.daily.pg.querySelector('.lh b'), lhS: V.daily.pg.querySelector('.lh span') };
 function dayInfo(key) {
   let n = 0, d = 0;
   for (const x of S.daily) if (x.d === key) { n++; if (x.done) d++; }
@@ -468,7 +566,7 @@ function drawCal(dir) {
   }
   if (dir) { C.grid.style.transition = 'none'; C.grid.style.transform = 'translateX(' + (dir * 35) + '%)'; C.grid.style.opacity = '0'; }
   C.grid.textContent = ''; C.grid.appendChild(frag);
-  C.gw.style.height = (Math.ceil(cells / 7) * 34) + 'px';
+  C.gw.style.height = (Math.ceil(cells / 7) * 30) + 'px';
   if (dir) requestAnimationFrame(() => requestAnimationFrame(() => { C.grid.style.transition = ''; C.grid.style.transform = ''; C.grid.style.opacity = ''; }));
 }
 function refreshDots() {
@@ -505,9 +603,6 @@ V.daily.pg.querySelectorAll('.nv').forEach(b => {
   b.addEventListener('click', () => stepCal(+b.dataset.n));
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stepCal(+b.dataset.n); } });
 });
-function toggleWeek() { S.calWeek = !S.calWeek; save(); if (!S.calWeek) calView = monthStart(dsel); drawCal(0); }
-C.grab.addEventListener('click', () => { fb(); toggleWeek(); });
-C.grab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleWeek(); } });
 drawCal(0);
 
 /* ---------- pindah halaman: layar penuh terdorong, daftar menyebar ---------- */
@@ -694,7 +789,7 @@ function fb() { click(); haptic(); }
 // semua ketukan ikon: tab bawah, siang/malam, lingkaran centang
 document.addEventListener('click', e => {
   if (e.target === $hapL || e.target === $hapI) return;
-  if (e.target.closest('.tb, #mode, .ck')) fb();
+  if (e.target.closest('.tb, #mode, .ck, .clk')) fb();
 }, true);
 
 /* ---------- mulai ---------- */
