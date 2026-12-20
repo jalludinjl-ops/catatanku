@@ -78,6 +78,43 @@ h1[contenteditable=true]{background:rgba(255,255,255,.14);-webkit-user-select:te
 .toast{position:absolute;left:50%;top:calc(var(--top) + 10px);transform:translate(-50%,-150%);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--tx);display:flex;gap:8px;align-items:center;z-index:9;white-space:nowrap;opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,visibility .5s}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .2s,visibility 0s}
 .toast svg{width:16px;height:16px;stroke:var(--ac)}
+/* Daily Notes: kalender + daftar ringkas */
+.pg.daily .dt,.pg.daily .seg{display:none}
+.cal{flex:none;margin-top:12px;border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:8px 8px 2px;background:rgba(255,255,255,.04)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:0 2px 4px 8px}
+.mt{font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.nvs{display:flex}
+.nv{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ac);cursor:pointer;outline:none;transition:background-color .2s,transform .35s cubic-bezier(.3,1.6,.4,1)}
+.nv svg{width:18px;height:18px}
+.nv:active{background:rgba(255,255,255,.12);transform:scale(.85)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:10.5px;font-weight:600;color:rgba(255,255,255,.42);text-align:center;padding-bottom:2px}
+.gw{overflow:hidden;transition:height .5s cubic-bezier(.32,.72,0,1)}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s}
+.cd{position:relative;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none}
+.cn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;transition:background-color .25s,color .25s,transform .4s cubic-bezier(.3,1.7,.4,1)}
+.cd:active .cn{transform:scale(.82)}
+.cd.out .cn{color:rgba(255,255,255,.22)}
+.cd.today .cn{color:var(--ac);font-weight:700}
+.cd.sel .cn{background:#fff;color:#1F3A5F;font-weight:600}
+html[data-mode=dark] .cd.sel .cn{color:#0E1A2B}
+.cd.sel.today .cn{background:var(--ac);color:#fff}
+.cdot{position:absolute;bottom:1px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ac);opacity:0;transform:scale(0);transition:opacity .2s,transform .35s cubic-bezier(.3,1.7,.4,1)}
+.cd.has .cdot{opacity:1;transform:scale(1)}
+.cd.has.alldone .cdot{background:rgba(255,255,255,.4)}
+.grab{display:flex;justify-content:center;padding:6px 0;cursor:pointer;outline:none}
+.grab span{width:32px;height:4px;border-radius:2px;background:rgba(255,255,255,.28);transition:width .3s,background-color .3s}
+.grab:active span{width:42px;background:rgba(255,255,255,.5)}
+.lh{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#fff;padding:12px 6px 7px}
+.lh b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh span{font-size:12px;color:rgba(255,255,255,.65);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg.daily .card{border-radius:20px;padding:6px 14px}
+.pg.daily .it{min-height:31px;border-bottom:0;gap:11px}
+.pg.daily .ck{width:18px;height:18px;border-width:1.6px}
+.pg.daily .ck svg{width:10px;height:10px}
+.pg.daily .tx{padding:4px 0;font-size:14.5px}
+.pg.daily .it.on .tx{color:var(--tx);text-decoration:none}
+.pg.daily .empty{padding:10px 0}
+.pg.daily .add{height:42px;margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -108,6 +145,8 @@ const ICON = {
   sun: SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
   moon: SVG('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
   plus: SVG('<path d="M12 5v14M5 12h14"/>'),
+  left: SVG('<path d="M15 5l-7 7 7 7"/>'),
+  right: SVG('<path d="M9 5l7 7-7 7"/>'),
   check: '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
 const PAGES = [
@@ -138,10 +177,14 @@ function load() {
     orders: Array.isArray(s.orders) ? s.orders : [],
     belanja: Array.isArray(s.belanja) ? s.belanja : [],
     notes: typeof s.notes === 'string' ? s.notes : '',
-    titles: s.titles && typeof s.titles === 'object' ? s.titles : {}
+    titles: s.titles && typeof s.titles === 'object' ? s.titles : {},
+    calWeek: !!s.calWeek
   };
 }
 const S = load();
+// tugas Daily lama (tanpa tanggal) masuk ke tanggal hari ini
+S.daily.forEach(x => { if (!x.d) x.d = today(); });
+let dsel = today();
 let saveTimer = null;
 function saveNow() {
   clearTimeout(saveTimer); saveTimer = null;
@@ -199,10 +242,15 @@ const $app = document.getElementById('app'), $pages = document.getElementById('p
 const V = {};
 PAGES.forEach((P, i) => {
   const pg = document.createElement('section');
-  pg.className = 'pg' + (P.k === 'daily' ? '' : ' noseg'); pg.setAttribute('aria-label', P.title);
+  pg.className = 'pg' + (P.k === 'daily' ? ' daily' : ' noseg'); pg.setAttribute('aria-label', P.title);
   pg.innerHTML =
     '<div class="dt"></div><h1></h1>' +
     '<div class="seg"><span class="pill gl-w"></span><span class="pill gl-w"></span></div>' +
+    (P.k === 'daily' ?
+      '<div class="cal"><div class="mh"><span class="mt"></span><span class="nvs"><span class="nv" data-n="-1" role="button" tabindex="0" aria-label="Sebelumnya">' + ICON.left + '</span><span class="nv" data-n="1" role="button" tabindex="0" aria-label="Berikutnya">' + ICON.right + '</span></span></div>' +
+      '<div class="wk"><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span></div>' +
+      '<div class="gw"><div class="cgrid"></div></div><div class="grab" role="button" tabindex="0" aria-label="Lipat atau buka kalender"><span></span></div></div>' +
+      '<div class="lh"><b></b><span></span></div>' : '') +
     '<div class="card glass"><div class="sc"><div class="list"></div></div></div>' +
     '<label class="add glass">' + ICON.plus + '<input autocomplete="off" enterkeyhint="done"></label>';
   const h1 = pg.querySelector('h1');
@@ -253,7 +301,7 @@ PAGES.forEach(P => {
   });
 });
 
-const visible = k => k === 'belanja' ? S.belanja.filter(x => x.m === month()) : S[k];
+const visible = k => k === 'belanja' ? S.belanja.filter(x => x.m === month()) : k === 'daily' ? S.daily.filter(x => x.d === dsel) : S[k];
 
 function rowFor(k, it) {
   const row = document.createElement('div');
@@ -309,6 +357,7 @@ function renderList(k) {
 }
 function count(k) {
   const v = V[k], items = visible(k), done = items.filter(x => x.done).length;
+  if (k === 'daily') { if (window.drawLH) drawLH(); if (window.refreshDots) refreshDots(); return; }
   if (k === 'belanja') {
     const tot = items.reduce((s, x) => s + (x.p || 0), 0);
     v.p1.innerHTML = 'Total <b></b>'; v.p1.querySelector('b').textContent = rp(tot);
@@ -321,7 +370,7 @@ function count(k) {
 function renderDates() {
   const d = new Date();
   const full = HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear();
-  V.daily.dt.textContent = full; V.orders.dt.textContent = full;
+  V.orders.dt.textContent = full;
   V.belanja.dt.textContent = BLN[d.getMonth()] + ' ' + d.getFullYear();
 }
 
@@ -354,6 +403,7 @@ function toggleItem(k, id) {
   const row = V[k].list.querySelector('[data-id="' + id + '"]');
   if (row) { row.classList.toggle('on', it.done); row.firstChild.setAttribute('aria-checked', String(it.done)); }
   count(k); save();
+  if (k === 'daily') return;
   setTimeout(() => { flip(k, () => placeIn(S[k], it)); save(); }, 280);
 }
 function removeItem(k, id) {
@@ -371,7 +421,8 @@ function addItem(k) {
   let it;
   if (k === 'belanja') { const r = parsePrice(raw); it = { id: uid(), t: r.name, done: false, p: r.p, m: month() }; }
   else it = { id: uid(), t: raw, done: false };
-  placeIn(S[k], it); save();
+  if (k === 'daily') { it.d = dsel; S.daily.push(it); } else placeIn(S[k], it);
+  save();
   const emptyEl = v.list.querySelector('.empty'); if (emptyEl) emptyEl.remove();
   const row = rowFor(k, it); row.classList.add('entering');
   flip(k, () => v.list.append(row));
@@ -379,6 +430,85 @@ function addItem(k) {
   v.input.value = '';
   count(k);
 }
+
+/* ---------- kalender Daily Notes ---------- */
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const monthStart = s => { const d = parseYmd(s); return new Date(d.getFullYear(), d.getMonth(), 1); };
+let calView = monthStart(dsel);
+const C = { grid: V.daily.pg.querySelector('.cgrid'), gw: V.daily.pg.querySelector('.gw'), mt: V.daily.pg.querySelector('.mt'),
+            lhB: V.daily.pg.querySelector('.lh b'), lhS: V.daily.pg.querySelector('.lh span'), grab: V.daily.pg.querySelector('.grab') };
+function dayInfo(key) {
+  let n = 0, d = 0;
+  for (const x of S.daily) if (x.d === key) { n++; if (x.done) d++; }
+  return { n, d };
+}
+function drawCal(dir) {
+  let start, cells;
+  if (S.calWeek) {
+    const s = parseYmd(dsel); start = new Date(s); start.setDate(s.getDate() - ((s.getDay() + 6) % 7)); cells = 7;
+    C.mt.textContent = BLN[s.getMonth()] + ' ' + s.getFullYear();
+  } else {
+    const off = (calView.getDay() + 6) % 7; start = new Date(calView); start.setDate(1 - off);
+    const dim = new Date(calView.getFullYear(), calView.getMonth() + 1, 0).getDate();
+    cells = Math.ceil((off + dim) / 7) * 7;
+    C.mt.textContent = BLN[calView.getMonth()] + ' ' + calView.getFullYear();
+  }
+  const t = today(), frag = document.createDocumentFragment();
+  for (let i = 0; i < cells; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = ymd(d), info = dayInfo(key);
+    const el = document.createElement('div');
+    el.className = 'cd' + (!S.calWeek && d.getMonth() !== calView.getMonth() ? ' out' : '') + (key === t ? ' today' : '') + (key === dsel ? ' sel' : '') +
+      (info.n ? ' has' : '') + (info.n && info.d === info.n ? ' alldone' : '');
+    el.dataset.k = key; el.setAttribute('role', 'button'); el.tabIndex = 0;
+    el.setAttribute('aria-label', d.getDate() + ' ' + BLN[d.getMonth()] + (info.n ? ', ' + info.n + ' tugas' : ''));
+    el.innerHTML = '<span class="cn">' + d.getDate() + '</span><span class="cdot"></span>';
+    frag.appendChild(el);
+  }
+  if (dir) { C.grid.style.transition = 'none'; C.grid.style.transform = 'translateX(' + (dir * 35) + '%)'; C.grid.style.opacity = '0'; }
+  C.grid.textContent = ''; C.grid.appendChild(frag);
+  C.gw.style.height = (Math.ceil(cells / 7) * 34) + 'px';
+  if (dir) requestAnimationFrame(() => requestAnimationFrame(() => { C.grid.style.transition = ''; C.grid.style.transform = ''; C.grid.style.opacity = ''; }));
+}
+function refreshDots() {
+  C.grid.querySelectorAll('.cd').forEach(el => {
+    const info = dayInfo(el.dataset.k);
+    el.classList.toggle('has', !!info.n); el.classList.toggle('alldone', !!info.n && info.d === info.n);
+  });
+}
+function drawLH() {
+  const d = parseYmd(dsel), items = visible('daily'), done = items.filter(x => x.done).length;
+  C.lhB.textContent = (dsel === today() ? 'Hari ini · ' : '') + HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BLN[d.getMonth()].slice(0, 3);
+  C.lhS.textContent = items.length ? (items.length - done) + ' belum · ' + done + ' selesai' : '';
+}
+window.drawLH = drawLH; window.refreshDots = refreshDots;
+function pickDate(key) {
+  if (key === dsel) return;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const d = parseYmd(key);
+  const leaving = !S.calWeek && (d.getMonth() !== calView.getMonth() || d.getFullYear() !== calView.getFullYear());
+  const dir = leaving ? (d < calView ? -1 : 1) : 0;
+  dsel = key; calView = monthStart(key);
+  if (leaving) drawCal(dir);
+  else C.grid.querySelectorAll('.cd').forEach(el => el.classList.toggle('sel', el.dataset.k === key));
+  if (S.calWeek) C.mt.textContent = BLN[d.getMonth()] + ' ' + d.getFullYear();
+  renderList('daily'); fan('daily');
+}
+C.grid.addEventListener('click', e => { const el = e.target.closest('.cd'); if (el) { fb(); pickDate(el.dataset.k); } });
+C.grid.addEventListener('keydown', e => { const el = e.target.closest('.cd'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickDate(el.dataset.k); } });
+function stepCal(n) {
+  if (S.calWeek) { const d = parseYmd(dsel); d.setDate(d.getDate() + n * 7); dsel = ymd(d); calView = monthStart(dsel); drawCal(n); renderList('daily'); fan('daily'); }
+  else { calView = new Date(calView.getFullYear(), calView.getMonth() + n, 1); drawCal(n); }
+}
+V.daily.pg.querySelectorAll('.nv').forEach(b => {
+  b.addEventListener('click', () => stepCal(+b.dataset.n));
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stepCal(+b.dataset.n); } });
+});
+function toggleWeek() { S.calWeek = !S.calWeek; save(); if (!S.calWeek) calView = monthStart(dsel); drawCal(0); }
+C.grab.addEventListener('click', () => { fb(); toggleWeek(); });
+C.grab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleWeek(); } });
+drawCal(0);
 
 /* ---------- pindah halaman: layar penuh terdorong, daftar menyebar ---------- */
 const $meta = document.getElementById('themeColor');
@@ -440,6 +570,7 @@ function go(i, quiet) {
 }
 let sx = 0, sy = 0, lock = '', dx = 0;
 $pages.addEventListener('touchstart', e => {
+  if (e.target.closest && e.target.closest('.cal')) { lock = 'x'; return; }
   const a = document.activeElement;
   if (a && (a.isContentEditable || a.tagName === 'INPUT')) { lock = 'x'; return; }
   sx = e.touches[0].clientX; sy = e.touches[0].clientY; lock = ''; dx = 0;
@@ -507,8 +638,9 @@ function rollover() {
   if (lastMonth !== month()) { lastMonth = month(); renderList('belanja'); }
   if (S.day === t) return;
   let n = 0;
-  ['daily', 'orders'].forEach(k => { const b = S[k].length; S[k] = S[k].filter(x => !x.done); n += b - S[k].length; });
+  const b = S.orders.length; S.orders = S.orders.filter(x => !x.done); n += b - S.orders.length;
   S.day = t; save();
+  dsel = t; calView = monthStart(t); drawCal(0);
   renderList('daily'); renderList('orders');
   if (n) toast('Hari baru · ' + n + ' yang selesai dibersihkan');
 }
